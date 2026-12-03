@@ -1,0 +1,108 @@
+/* Cine360: web pública */
+.shell { width: min(1360px, 100% - 64px); margin-inline: auto; }
+
+.site-head { position: relative; z-index: 5; }
+.site-head .shell { display: flex; align-items: center; gap: 32px; min-height: 72px; }
+.site-nav { display: flex; gap: 24px; color: var(--text-2); }
+.site-nav a { display: flex; align-items: center; min-height: 44px; }
+.site-nav a:hover { color: var(--text); }
+.site-search { position: relative; margin-left: auto; width: min(260px, 100%); }
+.site-search .icon { position: absolute; left: 12px; top: 13px; color: var(--muted); pointer-events: none; }
+.site-search .input { padding-left: 40px; }
+.site-account { display: flex; align-items: center; gap: 16px; white-space: nowrap; }
+.site-account button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--text-2); cursor: pointer; }
+.site-account a { display: flex; align-items: center; min-height: 44px; color: var(--text-2); }
+.site-account a:hover, .site-account button:hover { color: var(--text); }
+.site-foot { margin-top: 96px; padding-block: 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+/* Portada: la imagen de la película lleva el color */
+.hero { position: relative; margin-top: -72px; }
+.hero-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.hero-track::-webkit-scrollbar { display: none; }
+.hero-slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; display: grid; align-items: end; min-height: clamp(480px, 76vh, 720px); }
+.hero-slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.hero-slide::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(0deg, var(--page), rgb(20 20 21 / .5) 38%, transparent 70%),
+        linear-gradient(90deg, rgb(20 20 21 / .82), rgb(20 20 21 / .3) 48%, transparent 72%),
+        linear-gradient(180deg, rgb(20 20 21 / .72), transparent 120px);
+}
+.hero-text { position: relative; z-index: 1; padding-block: 128px 56px; display: grid; justify-items: start; gap: 16px; }
+.hero-text h1, .hero-text h2 { max-width: 15ch; font-size: clamp(40px, 6vw, 72px); line-height: 1.04; letter-spacing: -.025em; }
+.hero-text p { max-width: 34rem; color: #d6d6d9; font-size: 18px; line-height: 28px; }
+.hero-text .btn { margin-top: 8px; }
+.hero-controls { position: absolute; z-index: 2; right: max(32px, (100% - 1360px) / 2); bottom: 56px; display: flex; gap: 8px; }
+.hero-controls .btn { width: 44px; padding: 0; }
+
+/* Filas de títulos */
+.browse { display: grid; gap: 56px; padding-top: 32px; }
+.genres { display: flex; flex-wrap: wrap; gap: 8px; }
+.genres a { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--radius); color: var(--text-2); transition: background-color 150ms var(--ease); }
+.genres a:hover { background: var(--card); color: var(--text); }
+.genres a[aria-current] { background: var(--raised); color: var(--text); }
+.row-head { margin-bottom: 20px; }
+.row-head h2 { font-size: 24px; line-height: 32px; }
+.row-head p { color: var(--text-2); }
+.titles { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 32px 20px; }
+.title-card { display: grid; gap: 12px; align-content: start; border-radius: var(--radius); }
+.poster { position: relative; aspect-ratio: 2 / 3; overflow: hidden; border-radius: var(--radius); background: var(--raised); }
+.poster img { width: 100%; height: 100%; object-fit: cover; }
+.poster span { position: absolute; inset: auto 16px 16px; font-size: 20px; line-height: 24px; color: var(--text-2); }
+.poster::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 150ms var(--ease); }
+.title-card:hover .poster::after { box-shadow: inset 0 0 0 2px var(--text); }
+.title-card h3 { font-size: 15px; line-height: 20px; }
+.title-card p { color: var(--muted); font-size: 14px; line-height: 20px; }
+.empty { max-width: 34rem; color: var(--text-2); }
+
+/* Ficha */
+.detail { position: relative; margin-top: -72px; padding-top: 160px; }
+.detail-backdrop { position: absolute; inset: 0 0 auto; height: 560px; overflow: hidden; z-index: -1; }
+.detail-backdrop img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; opacity: .36; }
+.detail-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--page), transparent 75%), linear-gradient(180deg, rgb(20 20 21 / .7), transparent 120px); }
+.detail-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; align-items: end; }
+.detail-text { display: grid; justify-items: start; gap: 20px; }
+.detail-text h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.08; letter-spacing: -.02em; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--text-2); }
+.synopsis { max-width: 42rem; font-size: 17px; line-height: 28px; white-space: pre-line; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.ends-at { color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+.seasons { display: grid; gap: 48px; margin-top: 64px; }
+.seasons h2 { font-size: 24px; margin-bottom: 12px; }
+.episode { display: grid; grid-template-columns: 2ch 176px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding-block: 16px; border-top: 1px solid var(--line); }
+.episode .poster { aspect-ratio: 16 / 9; }
+.episode h3 { font-size: 16px; }
+.episode p { color: var(--text-2); font-size: 14px; line-height: 20px; }
+
+/* Reproductor */
+.watch { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; background: #0a0a0b; }
+.watch header, .watch footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 12px 32px; }
+.watch h1 { font-size: 16px; line-height: 24px; }
+.watch header p { color: var(--muted); font-size: 14px; line-height: 20px; }
+.watch header .btn { width: 44px; padding: 0; }
+.watch-stage { display: grid; place-items: center; min-height: 0; background: #000; }
+.watch video { width: 100%; height: 100%; max-height: calc(100dvh - 144px); background: #000; }
+.watch footer { min-height: 72px; }
+.watch footer .btn { margin-left: auto; }
+.watch select { width: auto; }
+.watch-message { max-width: 32rem; padding: 32px; text-align: center; color: var(--text-2); }
+
+@media (max-width: 860px) {
+    .shell { width: calc(100% - 32px); }
+    .site-head .shell { flex-wrap: wrap; gap: 0 20px; padding-block: 8px; }
+    .site-search { order: 5; width: 100%; margin: 0 0 8px; }
+    .site-account { margin-left: auto; }
+    .hero, .detail { margin-top: -124px; }
+    .hero-text { padding-top: 160px; }
+    .hero-slide::after { background: linear-gradient(0deg, var(--page), rgb(20 20 21 / .78) 45%, transparent 75%), linear-gradient(180deg, rgb(20 20 21 / .78), transparent 160px); }
+    .hero-controls { display: none; }
+    .titles { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 24px 12px; }
+    .detail { padding-top: 176px; }
+    .detail-grid { grid-template-columns: 1fr; gap: 24px; }
+    .detail-grid > .poster { width: 160px; }
+    .episode { grid-template-columns: 2ch minmax(0, 1fr); gap: 12px 16px; }
+    .episode .poster { display: none; }
+    .episode > .btn, .episode > .muted:last-child { grid-column: 2; justify-self: start; }
+    .watch header, .watch footer { padding-inline: 16px; }
+}
+@media (max-width: 420px) { .site-nav { gap: 16px; } .site-head .shell { gap: 0 16px; } }

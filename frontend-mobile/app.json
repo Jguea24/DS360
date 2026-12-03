@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "Cine360",
+    "slug": "frontend-mobile",
+    "version": "1.1.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.vivirconubuntu.cine360",
+      "versionCode": 2,
+      "adaptiveIcon": {
+        "backgroundColor": "#0f0f10",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-sqlite",
+      "expo-video",
+      "expo-image",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0f0f10",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a9d71acb-9ee0-416f-878c-a3ea9ea514b5"
+      }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/a9d71acb-9ee0-416f-878c-a3ea9ea514b5"
+    },
+    "scheme": "cine360",
+    "backgroundColor": "#141415",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
